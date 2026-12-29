@@ -5,7 +5,7 @@ const nextButton = document.querySelector('.arrow-right');
 
 let isAnimating = false;
 
-// Highlight the centered slide
+// Highlight the middle slide
 function updateActiveSlide() {
     const slides = carousel.querySelectorAll('.slide');
 
@@ -16,8 +16,8 @@ function updateActiveSlide() {
     slides[1].classList.add('active');
 }
 
-// Animate the carousel
-async function moveSlide(direction) {
+// Move the carousel
+function moveSlide(direction) {
     if (isAnimating) return;
     isAnimating = true;
 
@@ -39,42 +39,58 @@ async function moveSlide(direction) {
         carousel.prepend(clone);
     }
 
-    const start = direction * distance / 2;
-    const end = -start;
+    const center = -carousel.getBoundingClientRect().width / 2;
 
-    const reduceMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const start = center + direction * distance / 2;
+    const end = center - direction * distance / 2;
 
-    const animation = carousel.animate(
-        [
-            {
-                transform: `translateX(calc(-50% + ${start}px))`
-            },
-            {
-                transform: `translateX(calc(-50% + ${end}px))`
-            }
-        ],
-        {
-            duration: reduceMotion ? 0 : 650,
-            easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
-            fill: 'forwards'
+    // Set the starting position
+    carousel.style.transition = 'none';
+    carousel.style.transform = `translateX(${start}px)`;
+
+    // Force the browser to register the position
+    carousel.getBoundingClientRect();
+
+    // Animate to the next position
+    carousel.style.transition =
+        'transform 800ms cubic-bezier(0.65, 0, 0.35, 1)';
+
+    carousel.style.transform = `translateX(${end}px)`;
+
+    // Reset the carousel after the transition
+    let fallback;
+
+    function finish() {
+        clearTimeout(fallback);
+
+        carousel.removeEventListener('transitionend', onEnd);
+        carousel.style.transition = 'none';
+
+        clone.remove();
+
+        if (direction === 1) {
+            carousel.appendChild(original);
+        } else {
+            carousel.prepend(original);
         }
-    );
 
-    await animation.finished;
+        carousel.style.transform = 'translateX(-50%)';
 
-    clone.remove();
-
-    if (direction === 1) {
-        carousel.appendChild(original);
-    } else {
-        carousel.prepend(original);
+        updateActiveSlide();
+        isAnimating = false;
     }
 
-    animation.cancel();
-    updateActiveSlide();
-    isAnimating = false;
+    function onEnd(event) {
+        if (
+            event.target === carousel &&
+            event.propertyName === 'transform'
+        ) {
+            finish();
+        }
+    }
+
+    carousel.addEventListener('transitionend', onEnd);
+    fallback = setTimeout(finish, 900);
 }
 
 // Arrow controls
@@ -83,16 +99,11 @@ prevButton.addEventListener('click', () => moveSlide(-1));
 
 // Keyboard controls
 document.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') {
-        moveSlide(1);
-    }
-
-    if (event.key === 'ArrowLeft') {
-        moveSlide(-1);
-    }
+    if (event.key === 'ArrowRight') moveSlide(1);
+    if (event.key === 'ArrowLeft') moveSlide(-1);
 });
 
-// Clicking a side image
+// Clickable side images
 carousel.addEventListener('click', event => {
     if (isAnimating) return;
 
