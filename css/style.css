@@ -1,0 +1,76 @@
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+
+/* Design system */
+:root {
+    --background: #F6F3EE;
+    --text: #151515;
+    --muted: #888888;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Bodoni Moda', serif;
+}
+
+/* Reset browser defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Global style */
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-main);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Navigation */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 32px 4.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background-color: var(--background);
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--muted);
+}
+
+/* Landing screen */
+.hero {
+    min-height: 100dvh;
+    position: relative;
+    overflow: hidden;
+}
