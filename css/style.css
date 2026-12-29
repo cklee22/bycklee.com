@@ -141,3 +141,14 @@ nav a:hover {
     bottom: 3%;
     transform: translateX(-50%);
 }
+.carousel {
+    will-change: transform;
+}
+
+.slide-label {
+    transition: opacity 150ms ease;
+}
+
+.carousel.moving .slide-label {
+    opacity: 0;
+}
