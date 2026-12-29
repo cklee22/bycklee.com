@@ -74,3 +74,70 @@ nav a:hover {
     position: relative;
     overflow: hidden;
 }
+
+/* Carousel layout */
+.carousel {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2.7vw;
+    width: max-content;
+}
+
+.slide {
+    width: 41vw;
+    flex-shrink: 0;
+}
+
+/* Temporary image placeholders */
+.slide-image {
+    width: 100%;
+    aspect-ratio: 1.84 / 1;
+    background-color: #C5CDD4;
+}
+
+/* Section titles */
+.slide-label {
+    margin-top: 24px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.slide.active .slide-label {
+    font-family: var(--font-heading);
+    color: var(--text);
+    font-size: clamp(32px, 4vw, 76px);
+    line-height: 1;
+}
+
+/* Arrow controls */
+.arrow,
+.scroll-arrow {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 32px;
+    cursor: pointer;
+    position: absolute;
+    font-family: var(--font-main);
+}
+
+.arrow-left {
+    left: 3%;
+    bottom: 15%;
+}
+
+.arrow-right {
+    right: 3%;
+    bottom: 15%;
+}
+
+.scroll-arrow {
+    left: 50%;
+    bottom: 3%;
+    transform: translateX(-50%);
+}
